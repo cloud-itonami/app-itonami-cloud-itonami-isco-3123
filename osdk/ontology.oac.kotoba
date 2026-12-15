@@ -1,0 +1,116 @@
+; Pure Kotoba S-form Companion Ontology for cloud-itonami/app-itonami-cloud-itonami-isco-3123
+; Conforms to kotoba/oac/v1 S-form (zero EDN reader tags, Data != Authority).
+; Primary executable OSDK SSOT: osdk/ontology.mts + osdk/runtime.mts
+
+(ontology cloud.itonami.constructionsupervisionisco3123.ontology
+  (:version 1)
+  (:schema-version "kotoba/oac/v1")
+  (:status :active-companion)
+  (:as-of "2026-12-15")
+  (:authority "cloud-itonami/app-itonami-cloud-itonami-isco-3123")
+  (:iri-base "https://itonami.cloud/ns/construction-supervision-isco-3123#")
+
+  (class :construction-supervision-isco-3123/SiteWalkthrough
+    (:extends [:kotoba/Resource])
+    (:implements [:construction-supervision-isco-3123/DomainGovernedArtifact])
+    (:primary-key :construction-supervision-isco-3123/walkthroughId)
+    (:required [:construction-supervision-isco-3123/walkthroughId :construction-supervision-isco-3123/startedAt :construction-supervision-isco-3123/completedAt :construction-supervision-isco-3123/robotId :construction-supervision-isco-3123/progressPhotoCount :construction-supervision-isco-3123/isRemote :construction-supervision-isco-3123/siteId])
+    (:invariant "Actions with severity 'high' or 'safety-critical' must always require human sign-off before execution.")
+    (:meaning "Enforces that no robot-proposed action reaches execution without passing through the Construction Supervision Governor's policy check."))
+
+  (class :construction-supervision-isco-3123/SafetyChecklistItem
+    (:extends [:kotoba/Resource])
+    (:implements [:construction-supervision-isco-3123/DomainGovernedArtifact])
+    (:primary-key :construction-supervision-isco-3123/checklistItemId)
+    (:required [:construction-supervision-isco-3123/checklistItemId :construction-supervision-isco-3123/category :construction-supervision-isco-3123/status :construction-supervision-isco-3123/severity :construction-supervision-isco-3123/evidenceUri :construction-supervision-isco-3123/detectedAt :construction-supervision-isco-3123/walkthroughId])
+    (:invariant "An ActorProposal must transition to either 'approved' or 'blocked' within the governor's evaluation window; it cannot remain in 'pending' in")
+    (:meaning "Represents a proposed action from the Supervision Actor that is pending governor evaluation."))
+
+  (class :construction-supervision-isco-3123/SupervisionGovernor
+    (:extends [:kotoba/Resource])
+    (:implements [:construction-supervision-isco-3123/DomainGovernedArtifact])
+    (:primary-key :construction-supervision-isco-3123/governorId)
+    (:required [:construction-supervision-isco-3123/governorId :construction-supervision-isco-3123/policyVersion :construction-supervision-isco-3123/humanSignoffRequired :construction-supervision-isco-3123/lastPolicyUpdate :construction-supervision-isco-3123/activeGateCount :construction-supervision-isco-3123/actorId])
+    (:invariant "A WalkthroughSession must have a non-null robotId and must record both startedAt and completedAt timestamps before transitioning to 'complet")
+    (:meaning "Encapsulates the lifecycle of a single robot walkthrough from initiation to completion."))
+
+  (class :construction-supervision-isco-3123/SupervisionActor
+    (:extends [:kotoba/Resource])
+    (:implements [:construction-supervision-isco-3123/DomainGovernedArtifact])
+    (:primary-key :construction-supervision-isco-3123/actorId)
+    (:required [:construction-supervision-isco-3123/actorId :construction-supervision-isco-3123/actorState :construction-supervision-isco-3123/proposedActionCount :construction-supervision-isco-3123/gatedActionCount :construction-supervision-isco-3123/lastActiveAt])
+    (:invariant "Every SafetyChecklistItem with status 'fail' must have a non-null evidenceUri pointing to captured sensor or photo data.")
+    (:meaning "Links a SafetyChecklistItem to its supporting photo or sensor data captured by the walkthrough robot."))
+
+  (class :construction-supervision-isco-3123/ConstructionSite
+    (:extends [:kotoba/Resource])
+    (:implements [:construction-supervision-isco-3123/DomainGovernedArtifact])
+    (:primary-key :construction-supervision-isco-3123/siteId)
+    (:required [:construction-supervision-isco-3123/siteId :construction-supervision-isco-3123/siteName :construction-supervision-isco-3123/currentPhase :construction-supervision-isco-3123/totalZones :construction-supervision-isco-3123/lastInspectionAt :construction-supervision-isco-3123/isOccupied])
+    (:invariant "All ProgressRecord and SafetyChecklistItem instances must be exportable and owned by the supervisor's local store, never locked to an extern")
+    (:meaning "Ensures that all inspection records, safety findings, and progress documentation remain under the independent supervisor's control rather th"))
+
+  (class :construction-supervision-isco-3123/ProgressRecord
+    (:extends [:kotoba/Resource])
+    (:implements [:construction-supervision-isco-3123/DomainGovernedArtifact])
+    (:primary-key :construction-supervision-isco-3123/progressRecordId)
+    (:required [:construction-supervision-isco-3123/progressRecordId :construction-supervision-isco-3123/phaseName :construction-supervision-isco-3123/completionPercent :construction-supervision-isco-3123/photoUri :construction-supervision-isco-3123/capturedAt :construction-supervision-isco-3123/hasAnomalies :construction-supervision-isco-3123/walkthroughId :construction-supervision-isco-3123/siteId])
+    (:invariant "Data != Authority; requires VALIDATE_ONLY before execution.")
+    (:meaning "A documentation record of construction progress captured by the walkthrough robot, including photos, measurements, and phase-completion notes."))
+
+  (relation :construction-supervision-isco-3123/siteWalkthroughCovers
+    (:from :construction-supervision-isco-3123/ConstructionSite)
+    (:to :construction-supervision-isco-3123/SiteWalkthrough)
+    (:foreign-key :construction-supervision-isco-3123/siteId))
+
+  (relation :construction-supervision-isco-3123/walkthroughContains
+    (:from :construction-supervision-isco-3123/SiteWalkthrough)
+    (:to :construction-supervision-isco-3123/SafetyChecklistItem)
+    (:foreign-key :construction-supervision-isco-3123/walkthroughId))
+
+  (relation :construction-supervision-isco-3123/actorProposesTo
+    (:from :construction-supervision-isco-3123/SupervisionActor)
+    (:to :construction-supervision-isco-3123/SupervisionGovernor)
+    (:foreign-key :construction-supervision-isco-3123/actorId))
+
+  (relation :construction-supervision-isco-3123/walkthroughDocuments
+    (:from :construction-supervision-isco-3123/SiteWalkthrough)
+    (:to :construction-supervision-isco-3123/ProgressRecord)
+    (:foreign-key :construction-supervision-isco-3123/walkthroughId))
+
+  (relation :construction-supervision-isco-3123/siteContains
+    (:from :construction-supervision-isco-3123/ConstructionSite)
+    (:to :construction-supervision-isco-3123/ProgressRecord)
+    (:foreign-key :construction-supervision-isco-3123/siteId))
+
+  (action :construction-supervision-isco-3123/initiate-walkthrough
+    (:target :construction-supervision-isco-3123/SiteWalkthrough)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Start a new robot-driven site walkthrough session for a construction site, triggering safety-checklist inspection and progress documentation."))
+
+  (action :construction-supervision-isco-3123/gate-proposed-action
+    (:target :construction-supervision-isco-3123/SupervisionGovernor)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Block or allow a robot-proposed action based on the governor's policy rules, requiring human sign-off for high-risk or safety-critical operations."))
+
+  (action :construction-supervision-isco-3123/record-safety-finding
+    (:target :construction-supervision-isco-3123/SafetyChecklistItem)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Log a safety finding from the walkthrough robot's inspection, including severity, evidence, and recommended remediation."))
+
+  (action :construction-supervision-isco-3123/approve-phase-completion
+    (:target :construction-supervision-isco-3123/ConstructionSite)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Sign off on the completion of a construction phase based on the walkthrough robot's progress documentation and safety inspection results."))
+
+  (action :construction-supervision-isco-3123/archive-progress-record
+    (:target :construction-supervision-isco-3123/ProgressRecord)
+    (:execution-protocol :validate-only-then-execute)
+    (:authority :none-data-only)
+    (:meaning "Archive a completed progress record to the supervisor's independent audit ledger, ensuring the supervisor retains ownership of inspection and safety records."))
+
+)
