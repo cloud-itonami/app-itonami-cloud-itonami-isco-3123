@@ -1,9 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { ConstructionSite } from './ConstructionSite.js';
-import type { SafetyChecklistItem } from './SafetyChecklistItem.js';
-import type { ProgressRecord } from './ProgressRecord.js';
+import type { Isco3123SchemeEntry } from './Isco3123SchemeEntry.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -17,35 +15,34 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace SiteWalkthrough {
+export namespace Isco3123Receipt {
   export type PropertyKeys =
-    | 'completedAt'
+    | 'canonicalTargetId'
     | 'createdAt'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'isRemote'
-    | 'progressPhotoCount'
-    | 'robotId'
-    | 'siteId'
-    | 'startedAt'
+    | 'ontologyVerificationState'
+    | 'receiptId'
+    | 'repositoryAnchorId'
+    | 'rootCid'
+    | 'schemeEntryId'
+    | 'storageBackend'
     | 'updatedAt'
     | 'validationDigest'
-    | 'walkthroughId';
+    | 'verifiedAt';
 
   export interface Links {
-    readonly checklistItems: SafetyChecklistItem.ObjectSet;
-    readonly progressRecords: ProgressRecord.ObjectSet;
-    readonly site: $SingleLinkAccessor<ConstructionSite>;
+    readonly schemeEntry: $SingleLinkAccessor<Isco3123SchemeEntry>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CompletedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly completedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -73,33 +70,39 @@ export namespace SiteWalkthrough {
     /**
      *   property status: active
      *
-     *   display name: 'IsRemote'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly isRemote: $PropType['boolean'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgressPhotoCount'
+     *   display name: 'ReceiptId'
      */
-    readonly progressPhotoCount: $PropType['integer'] | undefined;
+    readonly receiptId: $PropType['string'];
     /**
      *   property status: active
      *
-     *   display name: 'RobotId'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly robotId: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'RootCid'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly rootCid: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'StartedAt'
+     *   display name: 'SchemeEntryId'
      */
-    readonly startedAt: $PropType['timestamp'] | undefined;
+    readonly schemeEntryId: $PropType['string'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'StorageBackend'
+     */
+    readonly storageBackend: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -115,41 +118,41 @@ export namespace SiteWalkthrough {
     /**
      *   property status: active
      *
-     *   display name: 'WalkthroughId'
+     *   display name: 'VerifiedAt'
      */
-    readonly walkthroughId: $PropType['string'];
+    readonly verifiedAt: $PropType['timestamp'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<SiteWalkthrough, SiteWalkthrough.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3123Receipt, Isco3123Receipt.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteWalkthrough.Props = keyof SiteWalkthrough.Props,
-  > = $Osdk.Instance<SiteWalkthrough, OPTIONS, K>;
+    K extends keyof Isco3123Receipt.Props = keyof Isco3123Receipt.Props,
+  > = $Osdk.Instance<Isco3123Receipt, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof SiteWalkthrough.Props = keyof SiteWalkthrough.Props,
+    K extends keyof Isco3123Receipt.Props = keyof Isco3123Receipt.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface SiteWalkthrough extends $ObjectTypeDefinition {
+export interface Isco3123Receipt extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'SiteWalkthrough';
-  primaryKeyApiName: 'walkthroughId';
+  apiName: 'Isco3123Receipt';
+  primaryKeyApiName: 'receiptId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: SiteWalkthrough.ObjectSet;
-    props: SiteWalkthrough.Props;
-    linksType: SiteWalkthrough.Links;
-    strictProps: SiteWalkthrough.StrictProps;
-    requiredProps: 'walkthroughId';
-    apiName: 'SiteWalkthrough';
-    description: 'A single robot-driven walkthrough session covering safety-checklist inspection and progress-photo documentation at a construction site.';
-    displayName: 'Site Walkthrough';
+    objectSet: Isco3123Receipt.ObjectSet;
+    props: Isco3123Receipt.Props;
+    linksType: Isco3123Receipt.Links;
+    strictProps: Isco3123Receipt.StrictProps;
+    requiredProps: 'receiptId';
+    apiName: 'Isco3123Receipt';
+    description: 'Content-addressed CARv2 / B2 persistence receipt for ISCO-3123.';
+    displayName: 'ISCO-3123 Yataverse Receipt';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -157,26 +160,24 @@ export interface SiteWalkthrough extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      checklistItems: $ObjectMetadata.Link<SafetyChecklistItem, true>;
-      progressRecords: $ObjectMetadata.Link<ProgressRecord, true>;
-      site: $ObjectMetadata.Link<ConstructionSite, false>;
+      schemeEntry: $ObjectMetadata.Link<Isco3123SchemeEntry, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'walkthroughId';
+    primaryKeyApiName: 'receiptId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CompletedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      completedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -204,33 +205,39 @@ export interface SiteWalkthrough extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'IsRemote'
+       *   display name: 'OntologyVerificationState'
        */
-      isRemote: $PropertyDef<'boolean', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgressPhotoCount'
+       *   display name: 'ReceiptId'
        */
-      progressPhotoCount: $PropertyDef<'integer', 'nullable', 'single'>;
+      receiptId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'RobotId'
+       *   display name: 'RepositoryAnchorId'
        */
-      robotId: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'RootCid'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      rootCid: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'StartedAt'
+       *   display name: 'SchemeEntryId'
        */
-      startedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      schemeEntryId: $PropertyDef<'string', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'StorageBackend'
+       */
+      storageBackend: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -246,25 +253,25 @@ export interface SiteWalkthrough extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'WalkthroughId'
+       *   display name: 'VerifiedAt'
        */
-      walkthroughId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      verifiedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
     };
-    rid: 'ri.SiteWalkthrough';
+    rid: 'ri.Isco3123Receipt';
     status: 'ACTIVE';
-    titleProperty: 'walkthroughId';
+    titleProperty: 'receiptId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const SiteWalkthrough = {
+export const Isco3123Receipt = {
   type: 'object',
-  apiName: 'SiteWalkthrough',
+  apiName: 'Isco3123Receipt',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'walkthroughId',
+  primaryKeyApiName: 'receiptId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.SiteWalkthrough',
+    rid: 'ri.Isco3123Receipt',
   },
-} satisfies SiteWalkthrough & { internalDoNotUseMetadata: { rid: string } } as SiteWalkthrough;
+} satisfies Isco3123Receipt & { internalDoNotUseMetadata: { rid: string } } as Isco3123Receipt;

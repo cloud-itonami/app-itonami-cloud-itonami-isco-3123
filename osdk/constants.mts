@@ -1,11 +1,33 @@
 export const REPO_FULL_NAME = "cloud-itonami/app-itonami-cloud-itonami-isco-3123" as const;
 export const ONTOLOGY_RID = "ri.ontology.main.ontology.cloud-itonami-app-itonami-cloud-itonami-isco-312-v1" as const;
-export const ONTOLOGY_NAMESPACE = "cloud.itonami.constructionsupervisionisco3123" as const;
+export const ONTOLOGY_NAMESPACE = "cloud.itonami.isco3123" as const;
 export const ONTOLOGY_API_NAME = "cloudItonamiAppItonamiCloudItonamiIsco3123" as const;
-export const ONTOLOGY_DISPLAY_NAME = "Construction Supervision Ontology" as const;
-export const ONTOLOGY_SUMMARY = "Ontology for independent construction site supervision where a walkthrough robot performs safety-checklist inspection and progress documentation under a governor-gated actor model." as const;
-export const INTERFACE_API_NAME = "DomainGovernedArtifact" as const;
-export const SDK_PACKAGE_NAME = "@itonami/construction-supervision-isco-3123-osdk/1" as const;
+export const ONTOLOGY_DISPLAY_NAME = "ISCO-3123 Canonical Taxonomy" as const;
+export const ONTOLOGY_SUMMARY = "ISCO-3123: cloud-itonami-isco-3123" as const;
+export const INTERFACE_API_NAME = "gov.DomainGovernedArtifact" as const;
+export const CROSS_ONTOLOGY_MODE = true as const;
+export const ONTOLOGY_VERIFICATION_STATE = "confirmed" as const;
+export const CANONICAL_PARENT_OBJECT = "oac.BunruiTaikeiScheme" as const;
+export const CANONICAL_PARENT_INTERFACE = "oac.ShokugyoGyoseiBunrui" as const;
+export const IMPORTED_ONTOLOGY_REFS = ["west-manifest.governance-core (gov.DomainGovernedArtifact, gov.RepositoryAnchor)","itonami.oac.keisan.shushu (oac.BunruiTaikeiScheme)"] as const;
+export const CROSS_ONTOLOGY_LINKS = [
+  {
+    "apiName": "isco3123ToRepositoryAnchor",
+    "fromObject": "Isco3123SchemeEntry",
+    "targetObject": "gov.RepositoryAnchor",
+    "targetOntology": "west-manifest.governance-core",
+    "foreignKey": "repositoryAnchorId"
+  },
+  {
+    "apiName": "isco3123ToCanonicalParent",
+    "fromObject": "Isco3123SchemeEntry",
+    "targetObject": "oac.BunruiTaikeiScheme",
+    "targetOntology": "itonami.oac.keisan.shushu",
+    "foreignKey": "canonicalTargetId"
+  }
+] as const;
+export const MD_DOCS_INDEXED = 9 as const;
+export const SDK_PACKAGE_NAME = "@itonami/isco-3123-osdk/1" as const;
 export const GREEN_CROSS_ADR = "ADR-2608130100" as const;
 export const CREDENTIAL_CARDS_ADR = "ADR-0093" as const;
 export const RESERVED_YATAVERSE_PORT = 8788 as const;
@@ -17,33 +39,23 @@ export const GOVERNANCE_STATUSES = ["admitted", "passed", "recorded", "blocked"]
 export type GovernanceStatus = (typeof GOVERNANCE_STATUSES)[number];
 
 export const OBJECT_TYPE_PRIMARY_KEYS = {
-  "SiteWalkthrough": "walkthroughId",
-  "SafetyChecklistItem": "checklistItemId",
-  "SupervisionGovernor": "governorId",
-  "SupervisionActor": "actorId",
-  "ConstructionSite": "siteId",
-  "ProgressRecord": "progressRecordId"
+  "Isco3123SchemeEntry": "schemeEntryId",
+  "Isco3123ConceptNode": "conceptNodeId",
+  "Isco3123CrosswalkEdge": "crosswalkEdgeId",
+  "Isco3123Receipt": "receiptId"
 } as const;
 export const ACTION_BINDINGS = {
-  "initiate-walkthrough": {
-    "objectType": "SiteWalkthrough",
-    "primaryKey": "walkthroughId"
+  "confirm-taxonomy-scheme": {
+    "objectType": "Isco3123SchemeEntry",
+    "primaryKey": "schemeEntryId"
   },
-  "gate-proposed-action": {
-    "objectType": "SupervisionGovernor",
-    "primaryKey": "governorId"
+  "register-concept-node": {
+    "objectType": "Isco3123ConceptNode",
+    "primaryKey": "conceptNodeId"
   },
-  "record-safety-finding": {
-    "objectType": "SafetyChecklistItem",
-    "primaryKey": "checklistItemId"
-  },
-  "approve-phase-completion": {
-    "objectType": "ConstructionSite",
-    "primaryKey": "siteId"
-  },
-  "archive-progress-record": {
-    "objectType": "ProgressRecord",
-    "primaryKey": "progressRecordId"
+  "record-crosswalk-edge": {
+    "objectType": "Isco3123CrosswalkEdge",
+    "primaryKey": "crosswalkEdgeId"
   }
 } as const;
 export type ActionApiName = keyof typeof ACTION_BINDINGS;
