@@ -1,5 +1,3 @@
-export { approvePhaseCompletion } from './actions/approvePhaseCompletion.js';
-export { archiveProgressRecord } from './actions/archiveProgressRecord.js';
-export { gateProposedAction } from './actions/gateProposedAction.js';
-export { initiateWalkthrough } from './actions/initiateWalkthrough.js';
-export { recordSafetyFinding } from './actions/recordSafetyFinding.js';
+export { confirmTaxonomyScheme } from './actions/confirmTaxonomyScheme.js';
+export { recordCrosswalkEdge } from './actions/recordCrosswalkEdge.js';
+export { registerConceptNode } from './actions/registerConceptNode.js';

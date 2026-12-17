@@ -8,20 +8,26 @@ import type {
 } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 
-export namespace archiveProgressRecord {
+export namespace confirmTaxonomyScheme {
   // Represents the definition of the parameters for the action
   export type ParamsDefinition = {
-    capturedAt: {
-      displayName: 'CapturedAt';
-      multiplicity: false;
-      nullable: true;
-      type: 'timestamp';
-    };
-    completionPercent: {
-      displayName: 'CompletionPercent';
+    canonicalParentScheme: {
+      displayName: 'CanonicalParentScheme';
       multiplicity: false;
       nullable: false;
-      type: 'double';
+      type: 'string';
+    };
+    canonicalTargetId: {
+      displayName: 'CanonicalTargetId';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    codebookDigest: {
+      displayName: 'CodebookDigest';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
     };
     createdAt: {
       displayName: 'CreatedAt';
@@ -47,34 +53,34 @@ export namespace archiveProgressRecord {
       nullable: false;
       type: 'string';
     };
-    hasAnomalies: {
-      displayName: 'HasAnomalies';
+    ontologyVerificationState: {
+      displayName: 'OntologyVerificationState';
       multiplicity: false;
       nullable: true;
-      type: 'boolean';
-    };
-    phaseName: {
-      displayName: 'PhaseName';
-      multiplicity: false;
-      nullable: false;
       type: 'string';
     };
-    photoUri: {
-      displayName: 'PhotoUri';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    progressRecordId: {
-      displayName: 'ProgressRecordId';
-      multiplicity: false;
-      nullable: false;
-      type: 'string';
-    };
-    siteId: {
-      displayName: 'SiteId';
+    repositoryAnchorId: {
+      displayName: 'RepositoryAnchorId';
       multiplicity: false;
       nullable: true;
+      type: 'string';
+    };
+    revisionLabel: {
+      displayName: 'RevisionLabel';
+      multiplicity: false;
+      nullable: true;
+      type: 'string';
+    };
+    schemeCode: {
+      displayName: 'SchemeCode';
+      multiplicity: false;
+      nullable: false;
+      type: 'string';
+    };
+    schemeEntryId: {
+      displayName: 'SchemeEntryId';
+      multiplicity: false;
+      nullable: false;
       type: 'string';
     };
     updatedAt: {
@@ -89,21 +95,17 @@ export namespace archiveProgressRecord {
       nullable: false;
       type: 'string';
     };
-    walkthroughId: {
-      displayName: 'WalkthroughId';
-      multiplicity: false;
-      nullable: true;
-      type: 'string';
-    };
   };
 
   /**
-   * Archive a completed progress record to the supervisor's independent audit ledger, ensuring the supervisor retains ownership of inspection and safety records.
+   * Confirm ISCO-3123 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
    */
   export interface Params {
-    readonly capturedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
+    readonly canonicalParentScheme: ActionParam.PrimitiveType<'string'>;
 
-    readonly completionPercent: ActionParam.PrimitiveType<'double'>;
+    readonly canonicalTargetId?: ActionParam.PrimitiveType<'string'> | null;
+
+    readonly codebookDigest: ActionParam.PrimitiveType<'string'>;
 
     readonly createdAt: ActionParam.PrimitiveType<'timestamp'>;
 
@@ -113,90 +115,88 @@ export namespace archiveProgressRecord {
 
     readonly governanceStatus: ActionParam.PrimitiveType<'string'>;
 
-    readonly hasAnomalies?: ActionParam.PrimitiveType<'boolean'> | null;
+    readonly ontologyVerificationState?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly phaseName: ActionParam.PrimitiveType<'string'>;
+    readonly repositoryAnchorId?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly photoUri: ActionParam.PrimitiveType<'string'>;
+    readonly revisionLabel?: ActionParam.PrimitiveType<'string'> | null;
 
-    readonly progressRecordId: ActionParam.PrimitiveType<'string'>;
+    readonly schemeCode: ActionParam.PrimitiveType<'string'>;
 
-    readonly siteId?: ActionParam.PrimitiveType<'string'> | null;
+    readonly schemeEntryId: ActionParam.PrimitiveType<'string'>;
 
     readonly updatedAt?: ActionParam.PrimitiveType<'timestamp'> | null;
 
     readonly validationDigest: ActionParam.PrimitiveType<'string'>;
-
-    readonly walkthroughId?: ActionParam.PrimitiveType<'string'> | null;
   }
 
   // Represents a fqn of the action
   export interface Signatures {
     /**
-     * Archive a completed progress record to the supervisor's independent audit ledger, ensuring the supervisor retains ownership of inspection and safety records.
+     * Confirm ISCO-3123 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
      */
     applyAction<OP extends ApplyActionOptions>(
-      args: archiveProgressRecord.Params,
+      args: confirmTaxonomyScheme.Params,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
 
     batchApplyAction<OP extends ApplyBatchActionOptions>(
-      args: ReadonlyArray<archiveProgressRecord.Params>,
+      args: ReadonlyArray<confirmTaxonomyScheme.Params>,
       options?: OP,
     ): Promise<ActionReturnTypeForOptions<OP>>;
   }
 }
 
 /**
- * Archive a completed progress record to the supervisor's independent audit ledger, ensuring the supervisor retains ownership of inspection and safety records.
+ * Confirm ISCO-3123 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.
  *
  * **Note on null values:** _For optional parameters, explicitly providing a null value instead of undefined
  * can change the behavior of the applied action. If prefills are configured, null prevents them
  * from being applied. If a parameter modifies an object's property, null will clear the data from
  * the object, whereas undefined would not modify that property._
- * @param {ActionParam.PrimitiveType<"timestamp">} [capturedAt]
- * @param {ActionParam.PrimitiveType<"double">} completionPercent
+ * @param {ActionParam.PrimitiveType<"string">} canonicalParentScheme
+ * @param {ActionParam.PrimitiveType<"string">} [canonicalTargetId]
+ * @param {ActionParam.PrimitiveType<"string">} codebookDigest
  * @param {ActionParam.PrimitiveType<"timestamp">} createdAt
  * @param {ActionParam.PrimitiveType<"boolean">} egressPermitted
  * @param {ActionParam.PrimitiveType<"string">} executionMode
  * @param {ActionParam.PrimitiveType<"string">} governanceStatus
- * @param {ActionParam.PrimitiveType<"boolean">} [hasAnomalies]
- * @param {ActionParam.PrimitiveType<"string">} phaseName
- * @param {ActionParam.PrimitiveType<"string">} photoUri
- * @param {ActionParam.PrimitiveType<"string">} progressRecordId
- * @param {ActionParam.PrimitiveType<"string">} [siteId]
+ * @param {ActionParam.PrimitiveType<"string">} [ontologyVerificationState]
+ * @param {ActionParam.PrimitiveType<"string">} [repositoryAnchorId]
+ * @param {ActionParam.PrimitiveType<"string">} [revisionLabel]
+ * @param {ActionParam.PrimitiveType<"string">} schemeCode
+ * @param {ActionParam.PrimitiveType<"string">} schemeEntryId
  * @param {ActionParam.PrimitiveType<"timestamp">} [updatedAt]
  * @param {ActionParam.PrimitiveType<"string">} validationDigest
- * @param {ActionParam.PrimitiveType<"string">} [walkthroughId]
  */
-export interface archiveProgressRecord extends ActionDefinition<archiveProgressRecord.Signatures> {
+export interface confirmTaxonomyScheme extends ActionDefinition<confirmTaxonomyScheme.Signatures> {
   __DefinitionMetadata?: {
-    apiName: 'archiveProgressRecord';
-    description: "Archive a completed progress record to the supervisor's independent audit ledger, ensuring the supervisor retains ownership of inspection and safety records.";
-    displayName: 'Archive Progress Record';
+    apiName: 'confirmTaxonomyScheme';
+    description: 'Confirm ISCO-3123 scheme linkage to itonami .kotoba with VALIDATE_ONLY dry-run.';
+    displayName: 'Confirm Taxonomy Scheme';
     modifiedEntities: {
-      ProgressRecord: {
+      Isco3123SchemeEntry: {
         created: true;
         modified: false;
       };
     };
-    parameters: archiveProgressRecord.ParamsDefinition;
-    rid: 'ri.action.archive-progress-record';
+    parameters: confirmTaxonomyScheme.ParamsDefinition;
+    rid: 'ri.action.confirm-taxonomy-scheme';
     status: 'ACTIVE';
     type: 'action';
-    unsanitizedApiName: 'archive-progress-record';
+    unsanitizedApiName: 'confirm-taxonomy-scheme';
 
-    signatures: archiveProgressRecord.Signatures;
+    signatures: confirmTaxonomyScheme.Signatures;
   };
-  apiName: 'archiveProgressRecord';
+  apiName: 'confirmTaxonomyScheme';
   type: 'action';
-  unsanitizedApiName: 'archive-progress-record';
+  unsanitizedApiName: 'confirm-taxonomy-scheme';
   osdkMetadata: typeof $osdkMetadata;
 }
 
-export const archiveProgressRecord: archiveProgressRecord = {
-  apiName: 'archiveProgressRecord',
+export const confirmTaxonomyScheme: confirmTaxonomyScheme = {
+  apiName: 'confirmTaxonomyScheme',
   type: 'action',
-  unsanitizedApiName: 'archive-progress-record',
+  unsanitizedApiName: 'confirm-taxonomy-scheme',
   osdkMetadata: $osdkMetadata,
 };

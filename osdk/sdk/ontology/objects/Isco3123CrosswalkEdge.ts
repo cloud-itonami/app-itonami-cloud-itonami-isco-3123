@@ -1,8 +1,7 @@
 import type { PropertyDef as $PropertyDef } from '@osdk/client';
 import { $osdkMetadata } from '../../OntologyMetadata.js';
 import type { $ExpectedClientVersion } from '../../OntologyMetadata.js';
-import type { SiteWalkthrough } from './SiteWalkthrough.js';
-import type { ConstructionSite } from './ConstructionSite.js';
+import type { Isco3123ConceptNode } from './Isco3123ConceptNode.js';
 import type {
   PropertyKeys as $PropertyKeys,
   ObjectTypeDefinition as $ObjectTypeDefinition,
@@ -16,47 +15,52 @@ import type {
   SingleLinkAccessor as $SingleLinkAccessor,
 } from '@osdk/client';
 
-export namespace ProgressRecord {
+export namespace Isco3123CrosswalkEdge {
   export type PropertyKeys =
-    | 'capturedAt'
-    | 'completionPercent'
+    | 'canonicalTargetId'
+    | 'conceptNodeId'
     | 'createdAt'
+    | 'crosswalkEdgeId'
     | 'egressPermitted'
     | 'executionMode'
     | 'governanceStatus'
-    | 'hasAnomalies'
-    | 'phaseName'
-    | 'photoUri'
-    | 'progressRecordId'
-    | 'siteId'
+    | 'mappingRelation'
+    | 'ontologyVerificationState'
+    | 'repositoryAnchorId'
+    | 'targetConceptCode'
+    | 'targetSchemeCode'
     | 'updatedAt'
-    | 'validationDigest'
-    | 'walkthroughId';
+    | 'validationDigest';
 
   export interface Links {
-    readonly site: $SingleLinkAccessor<ConstructionSite>;
-    readonly walkthrough: $SingleLinkAccessor<SiteWalkthrough>;
+    readonly sourceConcept: $SingleLinkAccessor<Isco3123ConceptNode>;
   }
 
   export interface Props {
     /**
      *   property status: active
      *
-     *   display name: 'CapturedAt'
+     *   display name: 'CanonicalTargetId'
      */
-    readonly capturedAt: $PropType['timestamp'] | undefined;
+    readonly canonicalTargetId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'CompletionPercent'
+     *   display name: 'ConceptNodeId'
      */
-    readonly completionPercent: $PropType['double'] | undefined;
+    readonly conceptNodeId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
      *   display name: 'CreatedAt'
      */
     readonly createdAt: $PropType['timestamp'] | undefined;
+    /**
+     *   property status: active
+     *
+     *   display name: 'CrosswalkEdgeId'
+     */
+    readonly crosswalkEdgeId: $PropType['string'];
     /**
      *   property status: active
      *
@@ -78,33 +82,33 @@ export namespace ProgressRecord {
     /**
      *   property status: active
      *
-     *   display name: 'HasAnomalies'
+     *   display name: 'MappingRelation'
      */
-    readonly hasAnomalies: $PropType['boolean'] | undefined;
+    readonly mappingRelation: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhaseName'
+     *   display name: 'OntologyVerificationState'
      */
-    readonly phaseName: $PropType['string'] | undefined;
+    readonly ontologyVerificationState: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'PhotoUri'
+     *   display name: 'RepositoryAnchorId'
      */
-    readonly photoUri: $PropType['string'] | undefined;
+    readonly repositoryAnchorId: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'ProgressRecordId'
+     *   display name: 'TargetConceptCode'
      */
-    readonly progressRecordId: $PropType['string'];
+    readonly targetConceptCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
-     *   display name: 'SiteId'
+     *   display name: 'TargetSchemeCode'
      */
-    readonly siteId: $PropType['string'] | undefined;
+    readonly targetSchemeCode: $PropType['string'] | undefined;
     /**
      *   property status: active
      *
@@ -117,44 +121,38 @@ export namespace ProgressRecord {
      *   display name: 'ValidationDigest'
      */
     readonly validationDigest: $PropType['string'] | undefined;
-    /**
-     *   property status: active
-     *
-     *   display name: 'WalkthroughId'
-     */
-    readonly walkthroughId: $PropType['string'] | undefined;
   }
   export type StrictProps = Props;
 
-  export interface ObjectSet extends $ObjectSet<ProgressRecord, ProgressRecord.ObjectSet> {}
+  export interface ObjectSet extends $ObjectSet<Isco3123CrosswalkEdge, Isco3123CrosswalkEdge.ObjectSet> {}
 
   export type OsdkInstance<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProgressRecord.Props = keyof ProgressRecord.Props,
-  > = $Osdk.Instance<ProgressRecord, OPTIONS, K>;
+    K extends keyof Isco3123CrosswalkEdge.Props = keyof Isco3123CrosswalkEdge.Props,
+  > = $Osdk.Instance<Isco3123CrosswalkEdge, OPTIONS, K>;
 
   /** @deprecated use OsdkInstance */
   export type OsdkObject<
     OPTIONS extends never | '$rid' = never,
-    K extends keyof ProgressRecord.Props = keyof ProgressRecord.Props,
+    K extends keyof Isco3123CrosswalkEdge.Props = keyof Isco3123CrosswalkEdge.Props,
   > = OsdkInstance<OPTIONS, K>;
 }
 
-export interface ProgressRecord extends $ObjectTypeDefinition {
+export interface Isco3123CrosswalkEdge extends $ObjectTypeDefinition {
   osdkMetadata: typeof $osdkMetadata;
   type: 'object';
-  apiName: 'ProgressRecord';
-  primaryKeyApiName: 'progressRecordId';
+  apiName: 'Isco3123CrosswalkEdge';
+  primaryKeyApiName: 'crosswalkEdgeId';
   primaryKeyType: 'string';
   __DefinitionMetadata?: {
-    objectSet: ProgressRecord.ObjectSet;
-    props: ProgressRecord.Props;
-    linksType: ProgressRecord.Links;
-    strictProps: ProgressRecord.StrictProps;
-    requiredProps: 'progressRecordId';
-    apiName: 'ProgressRecord';
-    description: 'A documentation record of construction progress captured by the walkthrough robot, including photos, measurements, and phase-completion notes.';
-    displayName: 'Progress Record';
+    objectSet: Isco3123CrosswalkEdge.ObjectSet;
+    props: Isco3123CrosswalkEdge.Props;
+    linksType: Isco3123CrosswalkEdge.Links;
+    strictProps: Isco3123CrosswalkEdge.StrictProps;
+    requiredProps: 'crosswalkEdgeId';
+    apiName: 'Isco3123CrosswalkEdge';
+    description: 'Deterministic typed crosswalk link connecting ISCO-3123 concepts to external registries.';
+    displayName: 'ISCO-3123 Crosswalk Edge';
     icon: {
       type: 'blueprint';
       color: '#2D72D2';
@@ -162,37 +160,42 @@ export interface ProgressRecord extends $ObjectTypeDefinition {
     };
     implements: [];
     interfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     inverseInterfaceMap: {
-      DomainGovernedArtifact: {};
+      'gov.DomainGovernedArtifact': {};
     };
     links: {
-      site: $ObjectMetadata.Link<ConstructionSite, false>;
-      walkthrough: $ObjectMetadata.Link<SiteWalkthrough, false>;
+      sourceConcept: $ObjectMetadata.Link<Isco3123ConceptNode, false>;
     };
     pluralDisplayName: '';
-    primaryKeyApiName: 'progressRecordId';
+    primaryKeyApiName: 'crosswalkEdgeId';
     primaryKeyType: 'string';
     properties: {
       /**
        *   property status: active
        *
-       *   display name: 'CapturedAt'
+       *   display name: 'CanonicalTargetId'
        */
-      capturedAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      canonicalTargetId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'CompletionPercent'
+       *   display name: 'ConceptNodeId'
        */
-      completionPercent: $PropertyDef<'double', 'nullable', 'single'>;
+      conceptNodeId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
        *   display name: 'CreatedAt'
        */
       createdAt: $PropertyDef<'timestamp', 'nullable', 'single'>;
+      /**
+       *   property status: active
+       *
+       *   display name: 'CrosswalkEdgeId'
+       */
+      crosswalkEdgeId: $PropertyDef<'string', 'non-nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -214,33 +217,33 @@ export interface ProgressRecord extends $ObjectTypeDefinition {
       /**
        *   property status: active
        *
-       *   display name: 'HasAnomalies'
+       *   display name: 'MappingRelation'
        */
-      hasAnomalies: $PropertyDef<'boolean', 'nullable', 'single'>;
+      mappingRelation: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhaseName'
+       *   display name: 'OntologyVerificationState'
        */
-      phaseName: $PropertyDef<'string', 'nullable', 'single'>;
+      ontologyVerificationState: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'PhotoUri'
+       *   display name: 'RepositoryAnchorId'
        */
-      photoUri: $PropertyDef<'string', 'nullable', 'single'>;
+      repositoryAnchorId: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'ProgressRecordId'
+       *   display name: 'TargetConceptCode'
        */
-      progressRecordId: $PropertyDef<'string', 'non-nullable', 'single'>;
+      targetConceptCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
-       *   display name: 'SiteId'
+       *   display name: 'TargetSchemeCode'
        */
-      siteId: $PropertyDef<'string', 'nullable', 'single'>;
+      targetSchemeCode: $PropertyDef<'string', 'nullable', 'single'>;
       /**
        *   property status: active
        *
@@ -253,28 +256,22 @@ export interface ProgressRecord extends $ObjectTypeDefinition {
        *   display name: 'ValidationDigest'
        */
       validationDigest: $PropertyDef<'string', 'nullable', 'single'>;
-      /**
-       *   property status: active
-       *
-       *   display name: 'WalkthroughId'
-       */
-      walkthroughId: $PropertyDef<'string', 'nullable', 'single'>;
     };
-    rid: 'ri.ProgressRecord';
+    rid: 'ri.Isco3123CrosswalkEdge';
     status: 'ACTIVE';
-    titleProperty: 'progressRecordId';
+    titleProperty: 'crosswalkEdgeId';
     type: 'object';
     visibility: undefined;
   };
 }
 
-export const ProgressRecord = {
+export const Isco3123CrosswalkEdge = {
   type: 'object',
-  apiName: 'ProgressRecord',
+  apiName: 'Isco3123CrosswalkEdge',
   osdkMetadata: $osdkMetadata,
-  primaryKeyApiName: 'progressRecordId',
+  primaryKeyApiName: 'crosswalkEdgeId',
   primaryKeyType: 'string',
   internalDoNotUseMetadata: {
-    rid: 'ri.ProgressRecord',
+    rid: 'ri.Isco3123CrosswalkEdge',
   },
-} satisfies ProgressRecord & { internalDoNotUseMetadata: { rid: string } } as ProgressRecord;
+} satisfies Isco3123CrosswalkEdge & { internalDoNotUseMetadata: { rid: string } } as Isco3123CrosswalkEdge;
